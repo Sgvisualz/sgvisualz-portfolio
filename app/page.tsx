@@ -1,56 +1,54 @@
-"use client";
-
-import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { PhotoTunnel } from "./components/PhotoTunnel";
 
 export default function Home() {
-  useEffect(() => {
-    // OWNITT-style intro animation
-    gsap.from(".hero-title span", {
-      y: 120,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 1.4,
-      ease: "power4.out",
-    });
-
-    // Scroll shrink effect
-    gsap.to(".hero-title", {
-      scale: 0.6,
-      y: -120,
-      scrollTrigger: {
-        trigger: ".hero-section",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-  }, []);
-
   return (
-    <main className="bg-black text-white min-h-screen">
-      {/* HERO SECTION */}
-      <section className="hero-section h-screen flex items-center justify-center">
-        <h1 className="hero-title text-8xl font-bold tracking-tight leading-none flex gap-2">
-          <span>S</span>
-          <span>G</span>
-          <span>V</span>
-          <span>I</span>
-          <span>S</span>
-          <span>U</span>
-          <span>A</span>
-          <span>L</span>
-          <span>Z</span>
-        </h1>
-      </section>
+    <main className="hero">
+      <div className="hero-inner">
+        <div className="hero-top">
+          <div className="hero-logo">SGVISUALZ STUDIO</div>
+          <div className="hero-tag">Cinematic Web Experiences · 2025</div>
+        </div>
 
-      {/* NEXT SECTION (placeholder for now) */}
-      <section className="h-screen bg-white text-black flex items-center justify-center text-4xl font-semibold">
-        Next section coming next...
-      </section>
+        <section className="hero-main">
+          <div>
+            <h1 className="hero-title">
+              Cinematic 3D photography
+              <br />
+              for bold digital brands.
+            </h1>
+
+            <p className="hero-subtitle">
+              A premium, GSAP‑driven 3D tunnel that turns your images into an
+              immersive, agency‑grade hero section.
+            </p>
+
+            <div className="hero-meta">
+              <span>
+                <span className="hero-meta-dot" />
+                GSAP Motion
+              </span>
+              <span>Infinite Depth</span>
+              <span>Responsive</span>
+            </div>
+          </div>
+
+          <div>
+            <PhotoTunnel />
+          </div>
+        </section>
+
+        <div className="hero-bottom">
+          <div className="hero-bottom-left">
+            Crafting immersive visuals for photographers, DJs, and creative
+            studios who want their homepage to feel like a trailer.
+          </div>
+
+          <div className="hero-bottom-right">
+            <div>Selected stack</div>
+            <div>Next.js · GSAP · TypeScript</div>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
